@@ -1,0 +1,50 @@
+<p align="center"><img src="assets/galactic_intelligence.png" width="104" alt="Galactic Intelligence emblem"></p>
+
+# Galactic Intelligence
+**Your empire. Understood.**
+
+An unofficial, local-first Windows companion for X4 Foundations. Explore your empire, investigate station bottlenecks, track changes across saves and plan your next expansion — without modifying the game.
+
+**Status: v1.0.0-rc3 · private release candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
+
+## What can it do?
+
+| Workspace | Purpose |
+| --- | --- |
+| Overview & History | Compare personal and station cash, assets and recorded production across saved checkpoints. |
+| Stations & Fleet | Inspect stock, trade settings, reservations, orders and exact asset identifiers. |
+| Diagnostics & Adviser | Find possible resource shortages, logistics issues and next steps, with supporting evidence. |
+| Galaxy command & intelligence | Explore sector ownership, recorded connections, military counts and market offer overlays. |
+| Industry | Explore nominal production chains, material cost scenarios, blueprint candidates and regional opportunities. |
+
+### Empire overview
+![RC3 overview, synthetic demonstration campaign](docs/screenshots/overview-demo.png)
+
+### Strategic Adviser
+![RC3 strategic adviser, synthetic demonstration campaign](docs/screenshots/adviser-demo.png)
+
+Screenshots are actual RC3 Linux desktop captures with synthetic example data, not a live game or a Windows compatibility claim.
+
+## Quick start (Windows x64 portable candidate)
+
+1. Obtain the candidate ZIP and separate SHA-256 checksum from the project owner. Scan with your normal security software. [Verify the checksum](docs/QUICK_START.md).
+2. Extract the **entire** ZIP outside your X4 installation and save folders. Launch `GalacticIntelligence.exe` with `_internal` beside it. The packaged app does not require Python installed separately.
+3. In **Setup & help**, select **Find X4 on this PC**. Saves are sorted by local file modification time; quicksave is recommended for monitoring. Check the selected path and click **Import selected**. Manual browsing works too.
+4. Optionally import your local X4 game reference for readable names, map positions and production recipes. Open **Overview** or **Adviser**.
+5. To track your campaign over time, enable quicksave monitoring in **History**. It is off by default after restart.
+
+See [Quick start](docs/QUICK_START.md), [known limitations](docs/KNOWN_LIMITATIONS.md) and [FAQ](docs/FAQ.md).
+
+## Privacy and evidence
+
+Core analysis runs offline. Nothing is automatically uploaded or written to X4. Local history is stored in `%LOCALAPPDATA%\GalacticIntelligence` and is retained when you delete the portable application. Exports, backups and full-save intelligence can contain spoilers and private campaign data; sharing is your choice. The support summary omits paths and campaign identifiers.
+
+Initial target: X4 9.00. Reference import may omit unsupported patches. Snapshot changes are not transactions, cash movement is not profit, and a missing ship is not a confirmed loss. Nominal recipes and market offers are not guaranteed output or accessible demand. Map sublayouts are schematic. Other game versions, DLC/mod combinations and Windows configurations are not fully validated.
+
+## Development & support
+
+Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: `python -m unittest -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest, then verifies the ZIP. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+
+Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC/campaign testing and licence/binary review are pending. No project licence grant or public release authorised yet.
+
+Galactic Intelligence is independent and not affiliated with Egosoft. X4 Foundations and related marks belong to their respective rights holders. See [reference provenance](REFERENCE_SOURCES.md).

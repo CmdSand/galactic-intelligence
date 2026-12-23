@@ -1,0 +1,26 @@
+# Changelog
+
+## 1.0.0-rc3 — Final release polish (23 December 2026)
+- Friendly detected save names, local file modification dates, newest first, explicit import confirmation and full selected path for disambiguation. Quicksave recommendation without automatically enabling monitoring.
+- Read-only ZIP/sidecar and per-file manifest verification after packaging, with duplicate/unsafe/private member checks. Not a malware, authenticity or licence audit.
+- Revised README with actual synthetic-demo screenshots, FAQ, private acceptance and release review checklist. No new runtime dependency, parser or database schema. Project licence decision and actual Windows binary review still pending.
+
+## 1.0.0-rc2 — Release preparation (23 December 2026)
+- Separate opt-in beta profile for new-user testing without copying normal campaign history; visible title marker and independent export defaults.
+- Import type/size guards, decompressed XML bound, non-finite JSON and malformed nested-field validation, actionable errors, startup/GUI failure handling. No save writes or database schema change.
+- Updated Windows build to standard CPython 3.14 x64 (minimum 3.14.10) and PyInstaller 6.22.3; clean build environment, pip check, package manifest, ZIP integrity and SHA-256 checks. Native Windows RC2 build still pending.
+- Quick start, known limitations, independent beta checklist and preliminary third-party notices. Public release and licence not approved.
+
+## 1.0.0-rc1 — Community Preview (23 December 2026)
+- First-run Setup & help workspace: user-triggered discovery of common Steam installations and secondary libraries, Windows Documents/OneDrive save paths, explicit save/reference selection and manual fallback.
+- Existing profiles restore their latest checkpoint, with the existing database and preference formats unchanged.
+- Settings and data: choose campaign, local data folder, export path, private SQLite history backup, monitoring shortcut, and redacted clipboard support summary.
+- Built-in guide covering workflows, evidence limits and privacy.
+- Original geometric application emblem, PNG window/header asset, multi-size Windows ICO and packaging options.
+- Map market ware selection hidden outside Market buy excess; numeric overlay legend and clear interpretation, retained selected ware when available.
+- Adviser briefing now numbers suggestions and includes practical next steps directly on summary cards. Recommendation engine unchanged.
+- Protect known redirected game-save roots and app database/preferences/cache from exports.
+- 55 synthetic automated tests passed in Linux; GUI smoke and actual supplied older save regression passed. See acceptance checklist. Windows RC1 owner subsequently reported 10/10 acceptance on existing PC; independent clean-profile acceptance pending.
+
+## 0.9.0
+Offline Strategic Adviser, objective ranking, evidence navigation, guided questions and action tracking. Private GitHub baseline; owner successfully built unsigned x64 executable on Windows and reported functional acceptance through checkpoint #11. No independent clean-machine result yet.

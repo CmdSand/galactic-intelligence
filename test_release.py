@@ -1,0 +1,75 @@
+import gzip, json, tempfile, unittest, struct, zipfile
+from pathlib import Path
+from unittest.mock import patch
+from history import read_stable, History, validate
+from test_history import sample
+from test_parser import FIXTURE
+from import_checks import explain_error
+from release import beta_path
+from package_release import create_package, sha256, verify_x64
+from verify_release import verify_package
+
+class ReleaseTests(unittest.TestCase):
+    def test_isolated_profile(self):
+        with tempfile.TemporaryDirectory() as d:
+            normal=Path(d)/'GalacticIntelligence'/'history.sqlite3'; beta=beta_path(normal)
+            h=History(normal);h.add(sample());b=History(beta)
+            self.assertNotEqual(normal,beta);self.assertEqual(b.list(),[]);b.add(sample(7200));self.assertEqual(h.get(1)['game_seconds'],3600);b.close();h.close()
+    def test_malformed_inputs(self):
+        with tempfile.TemporaryDirectory() as d:
+            for name, raw in [('empty.xml',b''),('wrong.txt',FIXTURE),('broken.xml',FIXTURE[:-25]),('broken.gz',gzip.compress(FIXTURE)[:-10]),('bad.json',b'{"x":NaN}')]:
+                p=Path(d)/name;p.write_bytes(raw)
+                with self.subTest(name=name), self.assertRaises(Exception):read_stable(p)
+                self.assertEqual(p.read_bytes(),raw)
+    def test_input_limits(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'valid.xml.gz';p.write_bytes(gzip.compress(FIXTURE))
+            with patch('parser.MAX_XML_BYTES',10),self.assertRaisesRegex(ValueError,'Decompressed save exceeds'):read_stable(p)
+            p=Path(d)/'test.json';p.write_text(json.dumps(sample()))
+            with patch('import_checks.MAX_JSON_BYTES',10),self.assertRaisesRegex(ValueError,'size limit'):read_stable(p)
+    def test_nested_validation(self):
+        for key,field,value in [('orders','order',[]),('failed_orders','message',{}),('production','ware',[]),('offers','flags',[]),('reservations','id',{})]:
+            s=sample();r=s['player_stations'][0];r[key]=[{field:value}]
+            with self.subTest(key=key),self.assertRaises(ValueError):validate(s)
+    def test_invalid_asset_class(self):
+        s=sample();s['player_ships'][0]['class']='station'
+        with self.assertRaises(ValueError):validate(s)
+    def test_redacted_errors(self):
+        self.assertNotIn('private',explain_error(FileNotFoundError('private/path')))
+        self.assertNotIn('private',explain_error(ValueError('private/path')))
+    def test_package(self):
+        with tempfile.TemporaryDirectory() as d:
+            d=Path(d);folder=d/'dist';(folder/'_internal').mkdir(parents=True)
+            # Synthetic PE header only, not executable code.
+            raw=bytearray(70);raw[:2]=b'MZ';struct.pack_into('<I',raw,60,64);raw[64:70]=b'PE\0\0\x64\x86'
+            exe=folder/'GalacticIntelligence.exe';exe.write_bytes(raw);(folder/'_internal'/'runtime.dll').write_bytes(b'fixture');(folder/'_internal'/'base_library.zip').write_bytes(b'fixture archive')
+            doc=d/'QUICK_START.md';doc.write_text('test');out=d/'out.zip'
+            result=create_package(folder,out,[doc],{'python':'fixture'});self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
+            with zipfile.ZipFile(out) as z:
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),4)
+            self.assertEqual(verify_package(out)['files'],4)
+            sidecar=out.with_suffix('.zip.sha256');original=sidecar.read_text();sidecar.write_text('wrong')
+            with self.assertRaisesRegex(ValueError,'Checksum'):verify_package(out)
+            sidecar.write_text(original)
+            # A matching outer hash alone does not legitimise an added member.
+            bad=d/'bad.zip';bad.write_bytes(out.read_bytes())
+            with zipfile.ZipFile(bad,'a') as z:z.writestr('GalacticIntelligence/extra.txt','unexpected')
+            bad.with_suffix('.zip.sha256').write_text(f'{sha256(bad)}  {bad.name}\n')
+            with self.assertRaisesRegex(ValueError,'member lists'):verify_package(bad)
+            (folder/'_internal'/'history.sqlite3').write_bytes(b'private')
+            with self.assertRaises(ValueError):create_package(folder,out,[doc],{})
+            self.assertEqual(result,sha256(out))
+            raw[68:70]=b'\x4c\x01';exe.write_bytes(raw)
+            with self.assertRaises(ValueError):verify_x64(exe)
+
+    def test_zip_unsafe_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'candidate.zip'
+            for entries in [('GalacticIntelligence/../evil.txt',),('GalacticIntelligence/history.sqlite3',),('GalacticIntelligence/a.txt','GalacticIntelligence/A.txt')]:
+                with self.subTest(entries=entries):
+                    with zipfile.ZipFile(path,'w') as z:
+                        for name in entries:z.writestr(name,'fixture')
+                    path.with_suffix('.zip.sha256').write_text(f'{sha256(path)}  {path.name}\n')
+                    with self.assertRaises(ValueError):verify_package(path)
+
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,36 @@
+# Proposed 1.0 release gates
+- Complete v0.9 Windows acceptance; review feedback from normal gameplay.
+- Verify standalone Windows build and clean-machine startup; improve onboarding and import progress.
+- Review diagnostics/reference correctness across non-Culture campaigns, DLC and version combinations.
+- Review dependencies, licence, third-party references, game-derived seed mappings and branding rights.
+- Audit distribution contents, publish checksums and document unsigned status or code signing.
+- Verify local data migration, recovery and privacy; no automatic upload.
+- Recruit private beta testers; refine Adviser and accessibility; publish only with owner approval.
+
+Integrated AI is a provisional 2.0 feature, not a requirement.
+
+## RC1 status (23 December 2026)
+- [x] Private GitHub baseline created; owner confirmed v0.9 x64 executable works and latest history is restored.
+- [x] RC1 onboarding, local setup, icon, map controls and support summary implemented and Linux-tested.
+- [x] RC1 Windows build and existing-profile owner acceptance reported (10/10); fresh profile independently pending.
+- [ ] Clean PC without Python, independent campaigns and DLC/mod coverage.
+- [ ] Audit bundled dependencies and game-derived mappings, resolve licensing, trademark/branding and distribution terms, publish verified checksums; unsigned warning handling.
+- [ ] Independent beta feedback and owner approval before public release.
+
+Decisions: portable onedir build remains the candidate; no installer, auto-updater, game writing, AI service, automatic data upload or destructive archive deletion. First-run detection is explicit rather than background scanning. No public release or Reddit announcement until the owner chooses to release.
+
+## RC2 status (23 December 2026)
+- [x] RC1 owner-reported 10/10 acceptance on existing Windows development PC; owner reports commit/push complete.
+- [x] RC2 import hardening, isolated test profile, candidate ZIP tooling and beta instructions implemented.
+- [ ] RC2 native Windows x64 build and owner regression.
+- [ ] Actual ZIP manifest review, runtime licences/security, clean Windows without Python, independent campaigns and scaling.
+- [ ] Owner selects licence and decides public release; no publication authorised. Reddit held until release, moderator permission recommended.
+
+
+## RC3 status (23 December 2026)
+- [x] RC2 packaged Windows x64 runtime 3.14.10 and privacy-safe support summary observed in owner screenshots; commit pushed. Full RC2 checklist not yet formally reported.
+- [x] Owner obtained subreddit moderator permission for the described announcement; not approval of every future post.
+- [x] RC3 friendly save selection, ZIP verification and documentation/synthetic screenshots implemented.
+- [ ] RC3 native Windows build, package verification and regression.
+- [ ] Independent clean Windows x64 without Python and non-demo campaigns; no broad compatibility claims.
+- [ ] Actual binary/notice, source history and licence review, unsigned policy and explicit owner public release approval.
