@@ -66,3 +66,10 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [x] Reviewed supplied Microsoft Community and runtime terms; created draft downstream decision and first-launch acceptance mechanism.
 - [ ] Native RC7 build and acceptance/decline/restart test, actual ZIP review.
 - [ ] Confirm downstream grant, protection terms and owner decision on applicable distributor obligations; other launch gates remain.
+
+## RC7 Community Preview decision
+- [x] 71 local Linux unit tests previously reported passed; owner reports all six native Windows runtime-dialog and restore checks passed.
+- [x] RC7 ZIP SHA-256, all 46 payload hashes and source identity independently verified; embedded and external Microsoft notice copies match.
+- [x] Owner requested public publication after review of disclosed limitations on 23 December 2026; no claim of formal legal clearance or acceptance of obligations on the owner's behalf.
+- [ ] Exact source tag and public release assets to be created by owner; verify published links and visibility.
+- [ ] Independent clean-PC/non-Culture testing and residual third-party rights/provenance review remain open. See COMMUNITY_PREVIEW.md.
