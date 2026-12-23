@@ -51,3 +51,12 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [x] Owner Windows build compiled; source identity passed, initial ZIP creation stopped on zlib compatibility string.
 - [x] Corrected native zlib-ng version probe and included upstream 2.2.4 licence; retained separate zlib DLL notice. Linux 68/68 automated tests with licence-presence fixtures.
 - [ ] Rebuild on Windows; confirm actual native version, ZIP integrity and actual bundled DLL versions. No public release approval.
+
+## Launch preparation (RC6)
+- [x] Corrected RC5 Windows portable startup owner-confirmed. Actual ZIP checksum and 43 file hashes independently verified; runtime manifest identifies zlib-ng 2.2.4 and matching source commit/tree.
+- [x] Owner requested public launch on 23 December 2026; this is not a substitute for rights and independent validation gates.
+- [x] Review Tcl 9.0.4 vendored LibTomMath source licence; add notice. Exact binary provenance remains limited.
+- [ ] Egosoft fan policy clarification for local CAT/DAT/XML reference reads and GPL original software; final prescribed disclaimer and branding review. Moderator approval is not publisher permission.
+- [ ] Microsoft redistribution review for portable binaries; source-only distribution is a separate option subject to the game-rights gate.
+- [ ] Native RC6 build and launch if distributing a binary; independent PC/campaign tests or explicitly identified preview scope; no claims of unperformed validation.
+- [ ] Confirm public-facing gallery and final tag, privacy and actual release assets.

@@ -5,7 +5,7 @@
 
 An unofficial, local-first Windows companion for X4 Foundations. Explore your empire, investigate station bottlenecks, track changes across saves and plan your next expansion — without modifying the game.
 
-**Status: v1.0.0-rc5 · private distribution review candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
+**Status: v1.0.0-rc6 · private launch-preparation candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
 
 ## What can it do?
 
@@ -51,4 +51,4 @@ Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENC
 
 Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC/campaign testing and licence/binary review are pending. Public release is not authorised yet.
 
-Galactic Intelligence is independent and not affiliated with Egosoft. X4 Foundations and related marks belong to their respective rights holders. See [reference provenance](REFERENCE_SOURCES.md).
+Galactic Intelligence is an unofficial fan project, not affiliated with, endorsed or supported by Egosoft. Egosoft assumes no technical support or liability (including for damaged saves). Use at your own risk. Names, trademarks and content relating to X4: Foundations belong to Egosoft or their respective owners. [Official game page on Steam](https://store.steampowered.com/app/392160/X4_Foundations/). See [reference provenance](REFERENCE_SOURCES.md) and [release readiness](docs/LAUNCH_READINESS.md).

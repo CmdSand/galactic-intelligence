@@ -21,3 +21,6 @@ Use the same RC2 Python 3.14 x64 environment. Close the app, back up the complet
 
 ## RC5 upgrade
 Pull the merged RC5 main branch using GitHub Desktop; close the application and back up the existing portable build and local data outside the repository. Build from the clean community checkout via BUILD_WINDOWS.bat. GitHub Desktop's bundled Git is used if Git is not on PATH. The script captures source commit/tree before packaging and checks that the checkout is still clean; reviewed runtime versions are required to match the six upstream notice files. If it fails, report the error rather than bypassing the checks. The ZIP and sidecar in release-output are private candidates. Upload the new ZIP and checksum for review; independently test on another Windows x64 PC without Python.
+
+## RC6 upgrade
+Pull merged RC6 main and follow RC5 build steps. Seven upstream notices are required, including the Tcl-vendored LibTomMath notice. New build remains private until the rights and distribution gates in LAUNCH_READINESS.md are resolved.

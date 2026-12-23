@@ -1,4 +1,4 @@
-# Third-party notices and distribution review (RC5)
+# Third-party notices and distribution review (RC6)
 
 Original Galactic Intelligence software is GPL-3.0-only; third-party components retain their own terms. Independent, unofficial; X4 Foundations and related marks belong to their respective holders. No game archives, full extracted catalogues, campaign data or third-party map assets are intended to be shipped.
 
@@ -16,12 +16,12 @@ RC4 Windows ZIP audit: archive and 37 manifest members verified against supplied
 | SQLite | Probe sqlite3 runtime; core public domain | https://sqlite.org/copyright.html |
 | PyInstaller 6.22.3 | Bootloader exception permits chosen application licence, subject to dependencies | https://pyinstaller.org/en/stable/license.html |
 | bzip2, libffi, Zstandard | CPython licence contains notices; verify exact bundled versions and coverage | CPython installed licence |
-| LibTomMath | DLL present, version not established; review CPython/Tcl build provenance and matching upstream notice | https://github.com/libtom/libtommath |
+| LibTomMath | Tcl 9.0.4 source vendors LibTomMath 1.3.0 (changes.txt); include the corresponding vendored Unlicense text. Exact packaged DLL build provenance still to be established. | https://github.com/tcltk/tcl/blob/core-9-0-4/libtommath/LICENSE |
 | Microsoft VCRUNTIME140 / VCRUNTIME140_1 | CPython licence contains additional Windows binary conditions; confirm redistribution rights, applicable end-user terms and GPL system-library treatment before release | https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files |
 
-RC5 initial Windows build compiled but stopped at the zlib check. Owner runtime output confirmed zlib API 1.3.1.zlib-ng; the CPython v3.14.10 PCbuild/get_externals.bat and pythoncore.vcxproj establish the expected native version 2.2.4 and static linkage. The corrected check requires both values; the native value has not yet been observed on the owner PC. The separate DLL remains subject to binary review.
+RC5 initial Windows build compiled but stopped at the zlib check. Owner runtime output confirmed zlib API 1.3.1.zlib-ng; the CPython v3.14.10 PCbuild/get_externals.bat and pythoncore.vcxproj establish the expected native version 2.2.4 and static linkage. The corrected RC5 Windows manifest confirms both values; all 43 listed payload members and the supplied ZIP checksum independently matched. Source identity is main commit 5fb454b0c57754c911f8650d930a5c04762bf1e2.
 
-Other embedded libraries, OpenSSL attributions, Tcl/Tk bundled extensions, liblzma and actual binary provenance still require review. Runtime probes describe the build environment, not independent identification of every packaged DLL; compare the actual RC5 binary inventory. Do not apply extra restrictions to GPL-covered project code. If Microsoft terms cannot be confirmed, consider an independently installed official redistributable prerequisite and test on clean Windows. No legal clearance claimed.
+Other embedded libraries, OpenSSL attributions, Tcl/Tk bundled extensions, liblzma and actual binary provenance still require review. Runtime probes describe the build environment, not independent identification of every packaged DLL; compare the actual RC5 binary inventory. Do not apply extra restrictions to GPL-covered project code. The actual RC5 Python-LICENSE.txt explicitly describes Microsoft Distributable Code embedded by the linker and requires applicable protection terms for distributors and external users. Do not assume merely removing the two app-local DLLs resolves the issue. A source-only delivery using the user's separately installed official Python avoids distributing those binary components ourselves. Obtain appropriate review of redistribution terms before providing portable binaries. No legal clearance claimed.
 
 See REFERENCE_SOURCES.md in the source repository. Veanturverse is an external browser link only. No copied map assets or documented API permission assumed. Review game-derived seed labels and branding rights before publication.
 

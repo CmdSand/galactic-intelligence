@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc6 — Launch preparation
+- Use the independent Galactic Intelligence name in the window title and clarify unofficial status in Help and README.
+- Include the Tcl 9.0.4 vendored LibTomMath licence notice. No analysis, import, save or history changes.
+- Record RC5 native startup and archive evidence; add separate source-only and binary release gates and beta guide. No public release yet.
+
 ## 1.0.0-rc5 — Distribution review candidate
 - Clarify GPL v3 coverage of historical RC3 source.
 - Add six versioned upstream licence files, runtime version probes and fail-closed notice checks for reviewed versions.

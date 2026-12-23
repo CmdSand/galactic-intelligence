@@ -50,7 +50,7 @@ def clear(tree): tree.delete(*tree.get_children())
 class App:
     def __init__(self, root, db_path=None, beta=False):
         self.root=root; self.beta=beta; self.import_sources=set(); self.snapshot=None; self.active_id=None; self.active_label='No checkpoint'; self.references={}; self.result=queue.Queue(); self.loading=False; self.history=None; self.watch_path=None; self.watch_seen=None; self.watch_candidate=None; self.watch_ticks=0; self.watch_failed=None
-        root.title(f'X4 | Galactic Intelligence {VERSION}' + (' — ISOLATED BETA PROFILE' if beta else ''));  root.geometry('1500x950'); root.minsize(1100,730); root.configure(bg=BG)
+        root.title(f'Galactic Intelligence {VERSION}' + (' — ISOLATED BETA PROFILE' if beta else ''));  root.geometry('1500x950'); root.minsize(1100,730); root.configure(bg=BG)
         try:
             self.brand_icon=tk.PhotoImage(file=str(Path(__file__).resolve().parent/'assets'/'galactic_intelligence.png'));root.iconphoto(True,self.brand_icon)
         except tk.TclError:self.brand_icon=None
