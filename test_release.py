@@ -44,10 +44,22 @@ class ReleaseTests(unittest.TestCase):
             raw=bytearray(70);raw[:2]=b'MZ';struct.pack_into('<I',raw,60,64);raw[64:70]=b'PE\0\0\x64\x86'
             exe=folder/'GalacticIntelligence.exe';exe.write_bytes(raw);(folder/'_internal'/'runtime.dll').write_bytes(b'fixture');(folder/'_internal'/'base_library.zip').write_bytes(b'fixture archive')
             doc=d/'QUICK_START.md';doc.write_text('test');lic=d/'LICENSE';lic.write_text('fixture licence');out=d/'out.zip'
-            result=create_package(folder,out,[doc,lic],{'python':'fixture'});self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
+            from runtime_inventory import EXPECTED, REQUIRED_NOTICES
+            docs=[doc,lic]
+            for name in ('COPYRIGHT.md','THIRD_PARTY_NOTICES.md'):
+                p=d/name;p.write_text('fixture');docs.append(p)
+            notices=[]
+            for name in ['Python-LICENSE.txt', *REQUIRED_NOTICES.values()]:
+                p=d/name;p.write_text('fixture');notices.append((p,name))
+            info={'python':'fixture','source':{'commit':'a'*40,'tree':'b'*40,'clean_checkout':True},'runtime_versions':EXPECTED}
+            result=create_package(folder,out,docs,info,notices);self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
             with zipfile.ZipFile(out) as z:
-                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),5);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
-            self.assertEqual(verify_package(out)['files'],5)
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),13);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
+            self.assertEqual(verify_package(out)['files'],13)
+            missing=d/'missing.zip';create_package(folder,missing,docs,info,notices[:-1])
+            with self.assertRaisesRegex(ValueError, 'required notice'):verify_package(missing)
+            no_source=d/'no-source.zip';create_package(folder,no_source,docs,{},notices)
+            with self.assertRaisesRegex(ValueError, 'provenance'):verify_package(no_source)
             sidecar=out.with_suffix('.zip.sha256');original=sidecar.read_text();sidecar.write_text('wrong')
             with self.assertRaisesRegex(ValueError,'Checksum'):verify_package(out)
             sidecar.write_text(original)
@@ -70,6 +82,25 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError, 'LICENSE'):
                 release_docs(d)
+
+    def test_upstream_notices(self):
+        from runtime_inventory import upstream_notices, EXPECTED
+        base = Path(__file__).resolve().parent
+        self.assertEqual(len(upstream_notices(base, EXPECTED)), 5)
+        with self.assertRaisesRegex(ValueError, 'Runtime version differs'):
+            upstream_notices(base, dict(EXPECTED, zlib='unexpected'))
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, 'Missing or empty'):
+                upstream_notices(d, EXPECTED)
+
+    def test_source_identity(self):
+        from build_provenance import source_identity
+        base = Path(__file__).resolve().parent
+        with patch('build_provenance.git_executable', return_value='git'), patch('build_provenance.subprocess.check_output', side_effect=[str(base), '', 'a'*40, 'b'*40]):
+            self.assertEqual(source_identity(base)['commit'], 'a'*40)
+        with patch('build_provenance.git_executable', return_value='git'), patch('build_provenance.subprocess.check_output', side_effect=[str(base), ' M app.py']):
+            with self.assertRaisesRegex(ValueError, 'local source changes'):
+                source_identity(base)
 
     def test_zip_unsafe_names(self):
         with tempfile.TemporaryDirectory() as d:
