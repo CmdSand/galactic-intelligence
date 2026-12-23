@@ -6,7 +6,7 @@ from test_history import sample
 from test_parser import FIXTURE
 from import_checks import explain_error
 from release import beta_path
-from package_release import create_package, sha256, verify_x64
+from package_release import create_package, sha256, verify_x64, release_docs
 from verify_release import verify_package
 
 class ReleaseTests(unittest.TestCase):
@@ -43,11 +43,11 @@ class ReleaseTests(unittest.TestCase):
             # Synthetic PE header only, not executable code.
             raw=bytearray(70);raw[:2]=b'MZ';struct.pack_into('<I',raw,60,64);raw[64:70]=b'PE\0\0\x64\x86'
             exe=folder/'GalacticIntelligence.exe';exe.write_bytes(raw);(folder/'_internal'/'runtime.dll').write_bytes(b'fixture');(folder/'_internal'/'base_library.zip').write_bytes(b'fixture archive')
-            doc=d/'QUICK_START.md';doc.write_text('test');out=d/'out.zip'
-            result=create_package(folder,out,[doc],{'python':'fixture'});self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
+            doc=d/'QUICK_START.md';doc.write_text('test');lic=d/'LICENSE';lic.write_text('fixture licence');out=d/'out.zip'
+            result=create_package(folder,out,[doc,lic],{'python':'fixture'});self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
             with zipfile.ZipFile(out) as z:
-                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),4)
-            self.assertEqual(verify_package(out)['files'],4)
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),5);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
+            self.assertEqual(verify_package(out)['files'],5)
             sidecar=out.with_suffix('.zip.sha256');original=sidecar.read_text();sidecar.write_text('wrong')
             with self.assertRaisesRegex(ValueError,'Checksum'):verify_package(out)
             sidecar.write_text(original)
@@ -61,6 +61,15 @@ class ReleaseTests(unittest.TestCase):
             self.assertEqual(result,sha256(out))
             raw[68:70]=b'\x4c\x01';exe.write_bytes(raw)
             with self.assertRaises(ValueError):verify_x64(exe)
+
+    def test_release_docs(self):
+        base = Path(__file__).resolve().parent
+        docs = release_docs(base)
+        self.assertIn(base / 'LICENSE', docs)
+        self.assertIn(base / 'COPYRIGHT.md', docs)
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, 'LICENSE'):
+                release_docs(d)
 
     def test_zip_unsafe_names(self):
         with tempfile.TemporaryDirectory() as d:

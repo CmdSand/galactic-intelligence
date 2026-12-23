@@ -76,6 +76,16 @@ def create_package(folder, output, docs, runtime_info, notices=()):
     return digest
 
 
+def release_docs(base):
+    base = Path(base)
+    docs = [base / name for name in ('LICENSE', 'COPYRIGHT.md')]
+    docs += [base / 'docs' / name for name in ('QUICK_START.md', 'KNOWN_LIMITATIONS.md', 'THIRD_PARTY_NOTICES.md', 'FAQ.md')]
+    for path in docs:
+        if not path.is_file() or path.stat().st_size == 0:
+            raise ValueError('Missing or empty release document: ' + path.name)
+    return docs
+
+
 def main():
     if sys.platform!='win32' or platform.machine().lower() not in ('amd64','x86_64') or struct.calcsize('P')!=8:
         raise SystemExit('Package on Windows x64 only.')
@@ -89,7 +99,7 @@ def main():
         for p in sorted((Path(sys.base_prefix)/'tcl').glob(kind+'*/license.terms')):
             notices.append((p,p.parent.name+'-license.terms'))
     output=base/'release-output'/f'GalacticIntelligence-{VERSION}-Windows-x64.zip'
-    print('SHA-256:',create_package(base/'dist'/ROOT,output,[base/'docs'/x for x in ('QUICK_START.md','KNOWN_LIMITATIONS.md','THIRD_PARTY_NOTICES.md','FAQ.md')],runtime,notices))
+    print('SHA-256:',create_package(base/'dist'/ROOT,output,release_docs(base),runtime,notices))
     print('Private candidate:',output.name)
     print('Review manifest, runtime licences and ZIP contents before sharing; do not publish yet.')
 

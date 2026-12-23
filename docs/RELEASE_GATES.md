@@ -34,3 +34,9 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [ ] RC3 native Windows build, package verification and regression.
 - [ ] Independent clean Windows x64 without Python and non-demo campaigns; no broad compatibility claims.
 - [ ] Actual binary/notice, source history and licence review, unsigned policy and explicit owner public release approval.
+
+## RC4 licensing candidate
+- [x] Owner selected GPL-3.0-only and an independently maintained hobby-project model.
+- [x] RC3 owner-reported Windows acceptance (10/10); clean community baseline matched all 62 tracked file hashes and both commits used GitHub noreply addresses.
+- [ ] Review RC4 licence and package contents, corresponding source delivery, and commit privacy; run Windows regression and independent clean-PC/campaign testing.
+- [ ] Complete actual third-party binary and rights review; obtain explicit public release approval.

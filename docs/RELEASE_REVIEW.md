@@ -4,7 +4,7 @@ Keep the repository private until these gates are checked. A successful build an
 
 ## Source and licensing
 - Review all tracked files **and prior commits**, including commit author email, screenshots, templates, docs, game-derived seed labels and any accidental history/export/reference uploads. `.gitignore` does not remove previously tracked data. Remove sensitive material from all relevant history before publication; if credentials were exposed rotate them. Do not publish private PROJECT.md or supplied saves.
-- Decide an application licence explicitly. MIT is a simple permissive candidate if the owner wants others to reuse, modify and redistribute code; GPL-3.0 is a copyleft alternative. No licence file has been added pending owner approval. Review provenance and rights before choosing terms; a project licence cannot grant rights to third-party assets.
+- Owner selected GPL-3.0-only for original project software. Review LICENSE and COPYRIGHT.md, rights and provenance before publication; a project licence cannot grant rights to third-party assets. Provide complete matching corresponding source and build scripts alongside public binaries at no additional charge.
 - Review REFERENCE_SOURCES.md and actual fallback data; local extraction is preferred, no installed-game data or third-party map assets to be distributed. Retain unofficial/non-affiliation wording.
 
 ## Candidate Windows bundle
