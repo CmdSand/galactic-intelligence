@@ -17,15 +17,25 @@ An unofficial, local-first Windows companion for X4 Foundations. Explore your em
 | Galaxy command & intelligence | Explore sector ownership, recorded connections, military counts and market offer overlays. |
 | Industry | Explore nominal production chains, material cost scenarios, blueprint candidates and regional opportunities. |
 
+## See Galactic Intelligence in action
+
+Actual Windows screenshots from the developer's Age of Culture campaign in RC4 (X4 9.00). The figures are historical save snapshots, not live telemetry or evidence of compatibility with every installation.
+
 ### Empire overview
-![RC3 overview, synthetic demonstration campaign](docs/screenshots/overview-demo.png)
 
-### Strategic Adviser
-![RC3 strategic adviser, synthetic demonstration campaign](docs/screenshots/adviser-demo.png)
+![Empire overview — cash reserves, fleet and industrial status](docs/screenshots/culture-overview.png)
 
-Screenshots are actual RC3 Linux desktop captures with synthetic example data, not a live game or a Windows compatibility claim.
+| Galactic Command | Production network |
+| --- | --- |
+| [![Territory map and sector intelligence](docs/screenshots/culture-galactic-command.png)](docs/screenshots/culture-galactic-command.png) | [![Nominal industrial supply chains](docs/screenshots/culture-production-network.png)](docs/screenshots/culture-production-network.png) |
 
-## Quick start (Windows x64 portable candidate)
+| Strategic Adviser | Guided questions |
+| --- | --- |
+| [![Strategic briefing and next steps](docs/screenshots/culture-strategic-adviser.png)](docs/screenshots/culture-strategic-adviser.png) | [![Evidence-based economic opportunities](docs/screenshots/culture-guided-questions.png)](docs/screenshots/culture-guided-questions.png) |
+
+[View the full screenshot gallery, including all guided question choices](docs/SCREENSHOTS.md). The original synthetic demonstration images are retained separately.
+
+## Quick start (Windows x64 portable candidate — private testing)
 
 1. Obtain the candidate ZIP and separate SHA-256 checksum from the project owner. Scan with your normal security software. [Verify the checksum](docs/QUICK_START.md).
 2. Extract the **entire** ZIP outside your X4 installation and save folders. Launch `GalacticIntelligence.exe` with `_internal` beside it. The packaged app does not require Python installed separately.
@@ -34,6 +44,10 @@ Screenshots are actual RC3 Linux desktop captures with synthetic example data, n
 5. To track your campaign over time, enable quicksave monitoring in **History**. It is off by default after restart.
 
 See [Quick start](docs/QUICK_START.md), [known limitations](docs/KNOWN_LIMITATIONS.md) and [FAQ](docs/FAQ.md).
+
+## Run from source
+
+Install standard [Python for Windows](https://www.python.org/downloads/windows/) (3.14 x64 with Tkinter recommended). From the extracted source folder, run `py -3.14 app.py` or double-click `START_GALACTIC_INTELLIGENCE.bat`. No additional pip packages are required for core analysis. This is an alternative to the portable package, not an announcement that either distribution is publicly available yet.
 
 ## Privacy and evidence
 
