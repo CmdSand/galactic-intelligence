@@ -51,13 +51,18 @@ class ReleaseTests(unittest.TestCase):
             notices=[]
             for name in ['Python-LICENSE.txt', *REQUIRED_NOTICES.values()]:
                 p=d/name;p.write_text('fixture');notices.append((p,name))
+            from runtime_consent import NOTICE
+            embedded=folder/'_internal'/'notices'/NOTICE;embedded.parent.mkdir();embedded.write_text('fixture')
             info={'python':'fixture','source':{'commit':'a'*40,'tree':'b'*40,'clean_checkout':True},'runtime_versions':EXPECTED}
             result=create_package(folder,out,docs,info,notices);self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
             with zipfile.ZipFile(out) as z:
-                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),15);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
-            self.assertEqual(verify_package(out)['files'],15)
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),17);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
+            self.assertEqual(verify_package(out)['files'],17)
             missing=d/'missing.zip';create_package(folder,missing,docs,info,notices[:-1])
             with self.assertRaisesRegex(ValueError, 'required notice'):verify_package(missing)
+            embedded.write_text('changed');mismatch=d/'mismatch.zip';create_package(folder,mismatch,docs,info,notices)
+            with self.assertRaisesRegex(ValueError, 'embedded Microsoft notice'):verify_package(mismatch)
+            embedded.write_text('fixture')
             no_source=d/'no-source.zip';create_package(folder,no_source,docs,{},notices)
             with self.assertRaisesRegex(ValueError, 'provenance'):verify_package(no_source)
             sidecar=out.with_suffix('.zip.sha256');original=sidecar.read_text();sidecar.write_text('wrong')
@@ -86,7 +91,7 @@ class ReleaseTests(unittest.TestCase):
     def test_upstream_notices(self):
         from runtime_inventory import upstream_notices, EXPECTED
         base = Path(__file__).resolve().parent
-        self.assertEqual(len(upstream_notices(base, EXPECTED)), 7)
+        self.assertEqual(len(upstream_notices(base, EXPECTED)), 8)
         with self.assertRaisesRegex(ValueError, 'Runtime version differs'):
             upstream_notices(base, dict(EXPECTED, zlib='unexpected'))
         with self.assertRaisesRegex(ValueError, 'zlib-ng'):

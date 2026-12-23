@@ -5,7 +5,7 @@
 
 An unofficial, local-first Windows companion for X4 Foundations. Explore your empire, investigate station bottlenecks, track changes across saves and plan your next expansion — without modifying the game.
 
-**Status: v1.0.0-rc6 · private launch-preparation candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
+**Status: v1.0.0-rc7 · private distribution-terms candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
 
 ## What can it do?
 
@@ -38,7 +38,7 @@ Actual Windows screenshots from the developer's Age of Culture campaign in RC4 (
 ## Quick start (Windows x64 portable candidate — private testing)
 
 1. Obtain the candidate ZIP and separate SHA-256 checksum from the project owner. Scan with your normal security software. [Verify the checksum](docs/QUICK_START.md).
-2. Extract the **entire** ZIP outside your X4 installation and save folders. Launch `GalacticIntelligence.exe` with `_internal` beside it. The packaged app does not require Python installed separately.
+2. Extract the **entire** ZIP outside your X4 installation and save folders. Launch `GalacticIntelligence.exe` with `_internal` beside it. The packaged app does not require Python installed separately. On first use it presents the separate Microsoft runtime terms; acceptance is stored locally against the exact notice. This does not apply to source launches or modify GPL rights.
 3. In **Setup & help**, select **Find X4 on this PC**. Saves are sorted by local file modification time; quicksave is recommended for monitoring. Check the selected path and click **Import selected**. Manual browsing works too.
 4. Optionally import your local X4 game reference for readable names, map positions and production recipes. Open **Overview** or **Adviser**.
 5. To track your campaign over time, enable quicksave monitoring in **History**. It is off by default after restart.

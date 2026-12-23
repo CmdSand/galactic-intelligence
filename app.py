@@ -7,6 +7,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import ttk, filedialog, messagebox
 from parser import SHIP_CLASSES
+from runtime_consent import require_runtime_consent
 from release import VERSION, beta_path  # snapshot parser remains 0.5.0
 from history import History, read_stable, signature, default_path, validate
 from history_ui import HistoryView
@@ -349,6 +350,11 @@ if __name__=='__main__':
     cli.add_argument('--test-profile',action='store_true',help='Use separate local beta history and preferences')
     cli.add_argument('save',nargs='?')
     args=cli.parse_args()
-    root=tk.Tk(); app=App(root,db_path=beta_path(default_path()) if args.test_profile else None,beta=args.test_profile)
+    root=tk.Tk()
+    profile = beta_path(default_path()) if args.test_profile else default_path()
+    if not require_runtime_consent(root, profile.parent):
+        root.destroy()
+        raise SystemExit(0)
+    app=App(root,db_path=profile if args.test_profile else None,beta=args.test_profile)
     if args.save:root.after(100,lambda:app.load(args.save))
     root.mainloop()
