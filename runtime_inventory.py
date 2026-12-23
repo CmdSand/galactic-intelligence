@@ -8,6 +8,7 @@ from pathlib import Path
 REQUIRED_NOTICES = {
     # Separate zlib1.dll observed in RC4; its actual version is audited from the ZIP.
     'zlib-dll': 'zlib-1.3.2-LICENSE.txt',
+    'libtommath': 'LibTomMath-Tcl-9.0.4-LICENSE.txt',
     'zlib-ng': 'zlib-ng-2.2.4-LICENSE.md',
     'Tcl': 'Tcl-9.0.4-LICENSE.txt',
     'Tk': 'Tk-9.0.4-LICENSE.txt',

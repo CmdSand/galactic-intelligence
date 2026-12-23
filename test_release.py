@@ -54,8 +54,8 @@ class ReleaseTests(unittest.TestCase):
             info={'python':'fixture','source':{'commit':'a'*40,'tree':'b'*40,'clean_checkout':True},'runtime_versions':EXPECTED}
             result=create_package(folder,out,docs,info,notices);self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
             with zipfile.ZipFile(out) as z:
-                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),14);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
-            self.assertEqual(verify_package(out)['files'],14)
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),15);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
+            self.assertEqual(verify_package(out)['files'],15)
             missing=d/'missing.zip';create_package(folder,missing,docs,info,notices[:-1])
             with self.assertRaisesRegex(ValueError, 'required notice'):verify_package(missing)
             no_source=d/'no-source.zip';create_package(folder,no_source,docs,{},notices)
@@ -86,7 +86,7 @@ class ReleaseTests(unittest.TestCase):
     def test_upstream_notices(self):
         from runtime_inventory import upstream_notices, EXPECTED
         base = Path(__file__).resolve().parent
-        self.assertEqual(len(upstream_notices(base, EXPECTED)), 6)
+        self.assertEqual(len(upstream_notices(base, EXPECTED)), 7)
         with self.assertRaisesRegex(ValueError, 'Runtime version differs'):
             upstream_notices(base, dict(EXPECTED, zlib='unexpected'))
         with self.assertRaisesRegex(ValueError, 'zlib-ng'):
