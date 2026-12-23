@@ -40,3 +40,9 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [x] RC3 owner-reported Windows acceptance (10/10); clean community baseline matched all 62 tracked file hashes and both commits used GitHub noreply addresses.
 - [ ] Review RC4 licence and package contents, corresponding source delivery, and commit privacy; run Windows regression and independent clean-PC/campaign testing.
 - [ ] Complete actual third-party binary and rights review; obtain explicit public release approval.
+
+## RC5 distribution review
+- [x] RC4 owner confirmed portable launch and existing campaign history restored; actual ZIP and all 37 manifest entries verified.
+- [x] Historical RC3 licence clarification approved; RC5 adds upstream notice texts and clean source commit/tree recording.
+- [ ] RC5 native build, new archive and source identity verification, matching upstream notice and bundled binary review.
+- [ ] Resolve Microsoft redistribution and LibTomMath/remaining component provenance; independent clean Windows and non-Culture testing; explicit public release approval.

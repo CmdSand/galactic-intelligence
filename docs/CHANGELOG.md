@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-rc5 — Distribution review candidate
+- Clarify GPL v3 coverage of historical RC3 source.
+- Add five versioned upstream licence files, runtime version probes and fail-closed notice checks for reviewed versions.
+- Record clean Git source commit/tree before build and recheck before packaging; verify notice inventory and source metadata.
+- No changes to parser, diagnostics or database. Native Windows acceptance and residual dependency review pending.
+
 ## 1.0.0-rc4 — Licensing and distribution candidate
 - GPL-3.0-only licence, copyright and source notice, low-maintenance project policy.
 - Include and validate project licence documents in the Windows ZIP; add package regression coverage.

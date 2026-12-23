@@ -5,7 +5,7 @@
 
 An unofficial, local-first Windows companion for X4 Foundations. Explore your empire, investigate station bottlenecks, track changes across saves and plan your next expansion — without modifying the game.
 
-**Status: v1.0.0-rc4 · private licensing and distribution candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
+**Status: v1.0.0-rc5 · private distribution review candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
 
 ## What can it do?
 
@@ -47,7 +47,7 @@ Galactic Intelligence is a free, independently maintained, open-source hobby pro
 
 ## Development & support
 
-Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: `python -m unittest -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest, then verifies the ZIP. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: `python -m unittest -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. Build from a clean Git checkout (GitHub Desktop bundled Git is supported). The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest with the source commit/tree and runtime probes, then verifies the ZIP. Source identity is build provenance, not reproducibility or signature proof. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC/campaign testing and licence/binary review are pending. Public release is not authorised yet.
 

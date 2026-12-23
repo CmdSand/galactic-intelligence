@@ -8,6 +8,8 @@ import sys
 import zipfile
 from pathlib import Path
 from release import VERSION
+from build_provenance import source_identity
+from runtime_inventory import runtime_versions, upstream_notices
 
 EXE = 'GalacticIntelligence.exe'
 ROOT = 'GalacticIntelligence'
@@ -91,13 +93,15 @@ def main():
         raise SystemExit('Package on Windows x64 only.')
     base=Path(__file__).resolve().parent
     runtime={'python':platform.python_version(),'platform':platform.machine(),'dependencies':{d.metadata['Name']:d.version for d in metadata.distributions() if d.metadata.get('Name')}}
-    notices=[]
+    source = json.loads((base/'.venv-build-314'/'source.json').read_text(encoding='utf-8'))
+    if source != source_identity(base):
+        raise SystemExit('Source changed during build; rebuild from a clean checkout.')
+    runtime['source'] = source
+    runtime['runtime_versions'] = runtime_versions()
+    notices=upstream_notices(base, runtime['runtime_versions'])
     py=Path(sys.base_prefix)/'LICENSE.txt'
-    if not py.is_file():raise SystemExit('Python licence not found; review runtime installation.')
+    if not py.is_file() or py.stat().st_size == 0:raise SystemExit('Python licence not found; review runtime installation.')
     notices.append((py,'Python-LICENSE.txt'))
-    for kind in ('tcl','tk'):
-        for p in sorted((Path(sys.base_prefix)/'tcl').glob(kind+'*/license.terms')):
-            notices.append((p,p.parent.name+'-license.terms'))
     output=base/'release-output'/f'GalacticIntelligence-{VERSION}-Windows-x64.zip'
     print('SHA-256:',create_package(base/'dist'/ROOT,output,release_docs(base),runtime,notices))
     print('Private candidate:',output.name)

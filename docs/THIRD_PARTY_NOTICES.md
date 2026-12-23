@@ -1,14 +1,25 @@
-# Third-party notices and release review (RC3)
+# Third-party notices and distribution review (RC5)
 
-Galactic Intelligence is an unofficial independent companion; X4 Foundations and related marks belong to their respective rights holders. No affiliation or endorsement is claimed. AI-assisted development; deterministic runtime extraction and calculation, with no integrated AI service.
+Original Galactic Intelligence software is GPL-3.0-only; third-party components retain their own terms. Independent, unofficial; X4 Foundations and related marks belong to their respective holders. No game archives, full extracted catalogues, campaign data or third-party map assets are intended to be shipped.
 
-The owner has selected GPL-3.0-only for the original project software; see LICENSE and COPYRIGHT.md. The repository remains private pending distribution review. Public redistribution is not yet approved. The portable ZIP is generated locally from a Windows build, not from the game installation or a campaign. The manifest lists packaged members and SHA-256 hashes plus build-environment dependency versions (not a complete software bill of materials).
+RC4 Windows ZIP audit: archive and 37 manifest members verified against supplied checksum; owner confirmed startup and history restoration. The following upstream notices are copied verbatim into RC5 from versioned upstream sources; build-environment probes must match their versions. The installed CPython LICENSE.txt is also required and copied. This is not final legal clearance or a complete SBOM.
 
-- CPython: Python Software Foundation licence and bundled third-party notices, https://docs.python.org/3/license.html. The build copies the installed Python LICENSE.txt; review it against the actual runtime.
-- Tcl/Tk: Tcl/Tk permissive terms, https://www.tcl.tk/software/tcltk/license.html. Local license.terms copied when available; missing files must be resolved before public distribution.
-- PyInstaller: GPL with special bootloader exception and certain Apache-licensed files, https://www.pyinstaller.org/en/stable/license.html. The exception allows application bundles under a chosen licence subject to bundled dependency terms. Build tool pin 6.22.3. This does not establish that all bundled binary terms are satisfied.
-- Other bundled libraries (including SQLite, Expat, compression libraries and possible Microsoft runtime DLLs): verify versions, notices and redistribution terms from the actual Windows manifest and runtime installation. No full audit completed here.
-- Game reference: read locally from a user's installation. No game archives, extracted full catalogues, map assets or save data should be shipped. Small manually curated fallback labels and recipe/classification heuristics remain in code; review their provenance and accuracy before publication. See source REFERENCE_SOURCES.md.
-- Veanturverse map: external browser link only, no copied map assets or datasets. No API or redistribution permission assumed.
+| Component | RC4 evidence / RC5 policy | Upstream notice |
+| --- | --- | --- |
+| CPython 3.14.10 | Installed Python licence required; includes several bundled notices | https://docs.python.org/3/license.html |
+| Tcl 9.0.4 | Version string in DLL; probe Tcl interpreter | https://github.com/tcltk/tcl/blob/core-9-0-4/license.terms |
+| Tk 9.0.4 | Version string in DLL; probe Tk runtime | https://github.com/tcltk/tk/blob/core-9-0-4/license.terms |
+| zlib 1.3.2 | DLL version string; probe runtime | https://github.com/madler/zlib/blob/v1.3.2/LICENSE |
+| OpenSSL 3.5.9 | DLL version string; probe ssl runtime | https://github.com/openssl/openssl/blob/openssl-3.5.9/LICENSE.txt |
+| Expat 2.9.0 | Extension version string; probe pyexpat | https://github.com/libexpat/libexpat/blob/R_2_9_0/expat/COPYING |
+| SQLite | Probe sqlite3 runtime; core public domain | https://sqlite.org/copyright.html |
+| PyInstaller 6.22.3 | Bootloader exception permits chosen application licence, subject to dependencies | https://pyinstaller.org/en/stable/license.html |
+| bzip2, libffi, Zstandard | CPython licence contains notices; verify exact bundled versions and coverage | CPython installed licence |
+| LibTomMath | DLL present, version not established; review CPython/Tcl build provenance and matching upstream notice | https://github.com/libtom/libtommath |
+| Microsoft VCRUNTIME140 / VCRUNTIME140_1 | CPython licence contains additional Windows binary conditions; confirm redistribution rights, applicable end-user terms and GPL system-library treatment before release | https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files |
 
-Do not interpret this as legal clearance, a vulnerability-free claim or a public licence grant. Final release requires a documented owner decision and review of the actual binary contents.
+Other embedded libraries, OpenSSL attributions, Tcl/Tk bundled extensions, liblzma and actual binary provenance still require review. Runtime probes describe the build environment, not independent identification of every packaged DLL; compare the actual RC5 binary inventory. Do not apply extra restrictions to GPL-covered project code. If Microsoft terms cannot be confirmed, consider an independently installed official redistributable prerequisite and test on clean Windows. No legal clearance claimed.
+
+See REFERENCE_SOURCES.md in the source repository. Veanturverse is an external browser link only. No copied map assets or documented API permission assumed. Review game-derived seed labels and branding rights before publication.
+
+Publish only with owner approval, complete corresponding source and matching build scripts available alongside binaries at no additional charge, and exact source commit/tag and checksum identified. No guarantee of reproducibility, security or absence of vulnerabilities.

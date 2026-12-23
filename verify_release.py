@@ -6,6 +6,8 @@ from pathlib import Path, PurePosixPath
 import zipfile
 from package_release import ROOT, EXE, FORBIDDEN, FORBIDDEN_SUFFIXES, sha256
 from release import VERSION
+from runtime_inventory import REQUIRED_NOTICES, EXPECTED
+import re
 
 
 def verify_package(path):
@@ -31,6 +33,20 @@ def verify_package(path):
         if len(set(declared))!=len(declared) or set(declared)|{manifest_name}!=set(names) or manifest_name in declared:
             raise ValueError('Manifest and ZIP member lists differ.')
         if ROOT+'/'+EXE not in declared or not any(n.startswith(ROOT+'/_internal/') for n in declared):raise ValueError('Missing application or runtime.')
+        build = manifest['build']
+        if 'source' not in build or 'runtime_versions' not in build:
+            raise ValueError('Missing source or runtime provenance.')
+        else:
+            source = build['source']
+            if source.get('clean_checkout') is not True or not all(re.fullmatch(r'[0-9a-f]{40}', source.get(k, '')) for k in ('commit', 'tree')):
+                raise ValueError('Missing or invalid source identity.')
+            if any(build['runtime_versions'].get(k) != v for k,v in EXPECTED.items()):
+                raise ValueError('Unexpected runtime notice version.')
+            required = ['LICENSE', 'COPYRIGHT.md', 'THIRD_PARTY_NOTICES.md', 'ThirdPartyNotices/Python-LICENSE.txt']
+            required += ['ThirdPartyNotices/' + n for n in REQUIRED_NOTICES.values()]
+            for rel in required:
+                if ROOT+'/'+rel not in declared or z.getinfo(ROOT+'/'+rel).file_size == 0:
+                    raise ValueError('Missing or empty required notice: '+rel)
         for r,n in zip(rows,declared):
             if z.getinfo(n).file_size!=r['bytes']:raise ValueError('File size differs from manifest.')
             with z.open(n) as f:
