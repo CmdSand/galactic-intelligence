@@ -9,7 +9,7 @@ py -3.14 -m venv --clear .venv-build-314 || goto fail
 ".venv-build-314\Scripts\python.exe" -m unittest -q || goto fail
 ".venv-build-314\Scripts\python.exe" -m PyInstaller --noconfirm --clean --onedir --windowed --name GalacticIntelligence --icon assets\galactic_intelligence.ico --add-data "assets\galactic_intelligence.png;assets" app.py || goto fail
 ".venv-build-314\Scripts\python.exe" package_release.py || goto fail
-".venv-build-314\Scripts\python.exe" verify_release.py "release-output\GalacticIntelligence-1.0.0-rc3-Windows-x64.zip" || goto fail
+".venv-build-314\Scripts\python.exe" verify_release.py "release-output\GalacticIntelligence-1.0.0-rc4-Windows-x64.zip" || goto fail
 echo Build output: dist\GalacticIntelligence\GalacticIntelligence.exe
 echo Candidate ZIP and SHA-256: release-output\
 echo Unsigned private release candidate. Test and review before sharing.

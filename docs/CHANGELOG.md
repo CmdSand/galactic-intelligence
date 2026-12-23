@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc4 — Licensing and distribution candidate
+- GPL-3.0-only licence, copyright and source notice, low-maintenance project policy.
+- Include and validate project licence documents in the Windows ZIP; add package regression coverage.
+- No parser, game-save, database schema or runtime dependency changes. Native Windows and independent beta acceptance pending.
+
 ## 1.0.0-rc3 — Final release polish (23 December 2026)
 - Friendly detected save names, local file modification dates, newest first, explicit import confirmation and full selected path for disambiguation. Quicksave recommendation without automatically enabling monitoring.
 - Read-only ZIP/sidecar and per-file manifest verification after packaging, with duplicate/unsafe/private member checks. Not a malware, authenticity or licence audit.

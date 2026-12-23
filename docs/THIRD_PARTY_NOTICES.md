@@ -2,7 +2,7 @@
 
 Galactic Intelligence is an unofficial independent companion; X4 Foundations and related marks belong to their respective rights holders. No affiliation or endorsement is claimed. AI-assisted development; deterministic runtime extraction and calculation, with no integrated AI service.
 
-The source is private pending the owner's licence selection. Public redistribution is not yet approved. The portable ZIP is generated locally from a Windows build, not from the game installation or a campaign. The manifest lists packaged members and SHA-256 hashes plus build-environment dependency versions (not a complete software bill of materials).
+The owner has selected GPL-3.0-only for the original project software; see LICENSE and COPYRIGHT.md. The repository remains private pending distribution review. Public redistribution is not yet approved. The portable ZIP is generated locally from a Windows build, not from the game installation or a campaign. The manifest lists packaged members and SHA-256 hashes plus build-environment dependency versions (not a complete software bill of materials).
 
 - CPython: Python Software Foundation licence and bundled third-party notices, https://docs.python.org/3/license.html. The build copies the installed Python LICENSE.txt; review it against the actual runtime.
 - Tcl/Tk: Tcl/Tk permissive terms, https://www.tcl.tk/software/tcltk/license.html. Local license.terms copied when available; missing files must be resolved before public distribution.

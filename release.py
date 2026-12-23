@@ -1,6 +1,6 @@
 """Release metadata and isolated beta profile paths (no game writes)."""
 from pathlib import Path
-VERSION = '1.0.0-rc3'
+VERSION = '1.0.0-rc4'
 
 
 def beta_path(normal_path):

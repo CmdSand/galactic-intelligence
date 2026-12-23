@@ -5,7 +5,7 @@
 
 An unofficial, local-first Windows companion for X4 Foundations. Explore your empire, investigate station bottlenecks, track changes across saves and plan your next expansion — without modifying the game.
 
-**Status: v1.0.0-rc3 · private release candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
+**Status: v1.0.0-rc4 · private licensing and distribution candidate.** Not yet approved for public distribution. No integrated AI, subscription or internet connection required for core analysis. Built with AI-assisted development; extraction, calculations and recommendations at runtime are deterministic code.
 
 ## What can it do?
 
@@ -41,10 +41,14 @@ Core analysis runs offline. Nothing is automatically uploaded or written to X4. 
 
 Initial target: X4 9.00. Reference import may omit unsupported patches. Snapshot changes are not transactions, cash movement is not profit, and a missing ship is not a confirmed loss. Nominal recipes and market offers are not guaranteed output or accessible demand. Map sublayouts are schematic. Other game versions, DLC/mod combinations and Windows configurations are not fully validated.
 
+## Project philosophy and licence
+
+Galactic Intelligence is a free, independently maintained, open-source hobby project by CmdSand. The original project software is licensed under [GNU GPL v3 only](LICENSE) (see [copyright and source](COPYRIGHT.md)); third-party terms remain separate. Feedback is welcome, but contributions are not actively solicited, and there is no guaranteed support, update schedule or commitment to feature requests. Public binaries must be accompanied by access to their matching corresponding source and build scripts.
+
 ## Development & support
 
 Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: `python -m unittest -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest, then verifies the ZIP. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
-Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC/campaign testing and licence/binary review are pending. No project licence grant or public release authorised yet.
+Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC/campaign testing and licence/binary review are pending. Public release is not authorised yet.
 
 Galactic Intelligence is independent and not affiliated with Egosoft. X4 Foundations and related marks belong to their respective rights holders. See [reference provenance](REFERENCE_SOURCES.md).
