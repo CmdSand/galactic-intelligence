@@ -8,6 +8,7 @@ from package_release import ROOT, EXE, FORBIDDEN, FORBIDDEN_SUFFIXES, sha256
 from release import VERSION
 from runtime_inventory import REQUIRED_NOTICES, EXPECTED
 import re
+from runtime_consent import NOTICE
 
 
 def verify_package(path):
@@ -47,6 +48,10 @@ def verify_package(path):
             for rel in required:
                 if ROOT+'/'+rel not in declared or z.getinfo(ROOT+'/'+rel).file_size == 0:
                     raise ValueError('Missing or empty required notice: '+rel)
+        internal_notice = ROOT + '/_internal/notices/' + NOTICE
+        public_notice = ROOT + '/ThirdPartyNotices/' + NOTICE
+        if internal_notice not in declared or z.read(internal_notice) != z.read(public_notice):
+            raise ValueError('Missing or mismatched embedded Microsoft notice.')
         for r,n in zip(rows,declared):
             if z.getinfo(n).file_size!=r['bytes']:raise ValueError('File size differs from manifest.')
             with z.open(n) as f:

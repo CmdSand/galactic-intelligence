@@ -60,3 +60,9 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [ ] Microsoft redistribution review for portable binaries; source-only distribution is a separate option subject to the game-rights gate.
 - [ ] Native RC6 build and launch if distributing a binary; independent PC/campaign tests or explicitly identified preview scope; no claims of unperformed validation.
 - [ ] Confirm public-facing gallery and final tag, privacy and actual release assets.
+
+## RC7 runtime terms candidate
+- [x] RC6 archive checksum, 44 payload hashes and source identity verified; owner reports Windows startup.
+- [x] Reviewed supplied Microsoft Community and runtime terms; created draft downstream decision and first-launch acceptance mechanism.
+- [ ] Native RC7 build and acceptance/decline/restart test, actual ZIP review.
+- [ ] Confirm downstream grant, protection terms and owner decision on applicable distributor obligations; other launch gates remain.

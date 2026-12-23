@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0-rc7 — Runtime terms candidate
+- Include the Microsoft V14 runtime terms in the Windows package and add a local first-launch acceptance dialog for bundled Microsoft components only.
+- Verify that the embedded and external copies of the terms match; store acceptance as a notice hash; source launches unaffected.
+- No changes to extraction, calculations or history format. Native Windows and final redistribution review pending.
+
 ## 1.0.0-rc6 — Launch preparation
 - Use the independent Galactic Intelligence name in the window title and clarify unofficial status in Help and README.
 - Include the Tcl 9.0.4 vendored LibTomMath licence notice. No analysis, import, save or history changes.

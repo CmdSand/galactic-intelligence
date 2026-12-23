@@ -19,3 +19,6 @@ Complete rights checks; verify final repository history, asset attribution and o
 ## Source-only preview start (when authorised)
 
 Install standard Windows x64 Python 3.14 from https://www.python.org/downloads/windows/ with Tkinter. Download the tagged source archive, extract it into a normal writable folder and run `py -3.14 app.py` from that folder (or the source launcher). No pip packages or AI account required for the core application. No portable executable is included with a source-only preview. Build tooling is optional and creates private candidates; it is not required to run from source.
+
+## RC6/RC7 update
+RC6 archive and 44 payload hashes verified; Windows startup owner-confirmed. RC7 proposes a first-launch Microsoft runtime acceptance mechanism, with terms limited to Microsoft components and no change to GPL rights. See MICROSOFT_DISTRIBUTION.md for the actual remaining distribution decision. Do not publish before that review is closed.

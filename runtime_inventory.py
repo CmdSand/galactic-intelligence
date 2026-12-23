@@ -6,6 +6,7 @@ import pyexpat
 from pathlib import Path
 
 REQUIRED_NOTICES = {
+    'microsoft-runtime': 'Microsoft-Visual-Cpp-V14-Runtime-2025-10-01.txt',
     # Separate zlib1.dll observed in RC4; its actual version is audited from the ZIP.
     'zlib-dll': 'zlib-1.3.2-LICENSE.txt',
     'libtommath': 'LibTomMath-Tcl-9.0.4-LICENSE.txt',
