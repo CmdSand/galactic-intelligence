@@ -10,10 +10,10 @@
 ## Candidate implementation
 RC7 copies the Microsoft runtime EULA text (from the supplied document; pagination removed) into the package and embedded application resources. On first launch of the frozen Windows build users may accept or decline those terms. Acceptance stores only a notice hash locally; source launch is unaffected. This is not an assertion that the runtime EULA by itself covers every applicable downstream condition. The source and GPL grant remain separate and unrestricted by the Microsoft prompt.
 
-## Required before public binary distribution
+## Outstanding redistribution questions and validation
 - Confirm that the downstream rights described by CPython cover this exact PyInstaller bundle, including unmodified DLLs and embedded Microsoft code, and determine whether any Community licence indemnity or other distributor obligation attaches to CmdSand. Do not accept terms on behalf of the owner. If necessary seek clarification from Microsoft/PSF or qualified legal advice.
 - Confirm the proposed end-user acceptance text and distribution mechanism satisfy the applicable downstream terms without placing further restrictions on GPL-covered application code. If not, revise distribution design; source-only remains a separate option.
 - Test native Windows acceptance, decline, repeat launch, changed terms and clean-machine compatibility; verify the actual RC7 archive, manifest and source tag. Test normal security enabled.
 - Resolve remaining game reference policy uncertainty and other release gates. Owner does not wish to contact Egosoft at this stage; retain independent branding, visible disclaimer and local-only reference description. This is not a formal rights grant.
 
-No licence has been accepted for CmdSand by the assistant. Both repositories remain private pending the release decision.
+RC7 owner-reported Windows acceptance/decline/restart and history restoration passed; archive verification passed. The owner requested publication after the residual questions were explained. This records the owner's release preference, not a legal opinion, acceptance of any indemnity or other obligations, or a claim that rights are conclusively established. See COMMUNITY_PREVIEW.md.
