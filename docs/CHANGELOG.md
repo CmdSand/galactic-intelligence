@@ -2,7 +2,8 @@
 
 ## 1.0.0-rc5 — Distribution review candidate
 - Clarify GPL v3 coverage of historical RC3 source.
-- Add five versioned upstream licence files, runtime version probes and fail-closed notice checks for reviewed versions.
+- Add six versioned upstream licence files, runtime version probes and fail-closed notice checks for reviewed versions.
+- Correct initial Windows packaging failure: distinguish CPython's zlib-ng native version from its compatibility API and the separate zlib DLL; report actual and expected versions.
 - Record clean Git source commit/tree before build and recheck before packaging; verify notice inventory and source metadata.
 - No changes to parser, diagnostics or database. Native Windows acceptance and residual dependency review pending.
 

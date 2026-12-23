@@ -46,3 +46,8 @@ Decisions: portable onedir build remains the candidate; no installer, auto-updat
 - [x] Historical RC3 licence clarification approved; RC5 adds upstream notice texts and clean source commit/tree recording.
 - [ ] RC5 native build, new archive and source identity verification, matching upstream notice and bundled binary review.
 - [ ] Resolve Microsoft redistribution and LibTomMath/remaining component provenance; independent clean Windows and non-Culture testing; explicit public release approval.
+
+### RC5 packaging correction
+- [x] Owner Windows build compiled; source identity passed, initial ZIP creation stopped on zlib compatibility string.
+- [x] Corrected native zlib-ng version probe and included upstream 2.2.4 licence; retained separate zlib DLL notice. Linux 68/68 automated tests with licence-presence fixtures.
+- [ ] Rebuild on Windows; confirm actual native version, ZIP integrity and actual bundled DLL versions. No public release approval.

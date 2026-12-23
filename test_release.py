@@ -54,8 +54,8 @@ class ReleaseTests(unittest.TestCase):
             info={'python':'fixture','source':{'commit':'a'*40,'tree':'b'*40,'clean_checkout':True},'runtime_versions':EXPECTED}
             result=create_package(folder,out,docs,info,notices);self.assertEqual(result,sha256(out));self.assertIn(result,out.with_suffix('.zip.sha256').read_text())
             with zipfile.ZipFile(out) as z:
-                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),13);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
-            self.assertEqual(verify_package(out)['files'],13)
+                self.assertIsNone(z.testzip());manifest=json.loads(z.read('GalacticIntelligence/BUILD_MANIFEST.json'));self.assertEqual(len(manifest['files']),14);self.assertEqual(z.read('GalacticIntelligence/LICENSE'),b'fixture licence')
+            self.assertEqual(verify_package(out)['files'],14)
             missing=d/'missing.zip';create_package(folder,missing,docs,info,notices[:-1])
             with self.assertRaisesRegex(ValueError, 'required notice'):verify_package(missing)
             no_source=d/'no-source.zip';create_package(folder,no_source,docs,{},notices)
@@ -86,12 +86,24 @@ class ReleaseTests(unittest.TestCase):
     def test_upstream_notices(self):
         from runtime_inventory import upstream_notices, EXPECTED
         base = Path(__file__).resolve().parent
-        self.assertEqual(len(upstream_notices(base, EXPECTED)), 5)
+        self.assertEqual(len(upstream_notices(base, EXPECTED)), 6)
         with self.assertRaisesRegex(ValueError, 'Runtime version differs'):
             upstream_notices(base, dict(EXPECTED, zlib='unexpected'))
+        with self.assertRaisesRegex(ValueError, 'zlib-ng'):
+            upstream_notices(base, dict(EXPECTED, **{'zlib-ng': '2.2.5'}))
+        with self.assertRaisesRegex(ValueError, 'zlib-ng'):
+            upstream_notices(base, {k:v for k,v in EXPECTED.items() if k != 'zlib-ng'})
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaisesRegex(ValueError, 'Missing or empty'):
                 upstream_notices(d, EXPECTED)
+
+    def test_compression_versions(self):
+        from types import SimpleNamespace
+        from runtime_inventory import compression_versions
+        with patch('runtime_inventory.zlib', SimpleNamespace(ZLIB_RUNTIME_VERSION='1.3.1.zlib-ng', ZLIBNG_VERSION='2.2.4')):
+            self.assertEqual(compression_versions(), {'zlib':'1.3.1.zlib-ng', 'zlib-ng':'2.2.4'})
+        with patch('runtime_inventory.zlib', SimpleNamespace(ZLIB_RUNTIME_VERSION='1.3.2')):
+            self.assertIsNone(compression_versions()['zlib-ng'])
 
     def test_source_identity(self):
         from build_provenance import source_identity
