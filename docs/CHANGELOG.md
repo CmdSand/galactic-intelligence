@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — source layout
+
+- Move application modules into `src/galactic_intelligence`, tests into `tests`, and release utilities into `scripts`; add project metadata and retain the root source launcher. No intended changes to diagnostics, save extraction or history. Existing RC7 assets remain unchanged; validation required before a new binary release.
+
 ## 1.0.0-rc7 — Runtime terms candidate
 - Include the Microsoft V14 runtime terms in the Windows package and add a local first-launch acceptance dialog for bundled Microsoft components only.
 - Verify that the embedded and external copies of the terms match; store acceptance as a notice hash; source launches unaffected.

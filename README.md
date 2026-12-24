@@ -45,6 +45,10 @@ Actual Windows screenshots from the developer's Age of Culture campaign in RC4 (
 
 See [Quick start](docs/QUICK_START.md), [known limitations](docs/KNOWN_LIMITATIONS.md) and [FAQ](docs/FAQ.md).
 
+## Repository layout
+
+Application code lives in `src/galactic_intelligence/`, regression tests in `tests/`, and build/release utilities in `scripts/`. The root `app.py` is a compatibility launcher; the Windows batch launchers remain unchanged for users. Installable source requires Python 3.11+ with Tkinter and SQLite. No third-party runtime Python packages are required.
+
 ## Run from source
 
 Install standard [Python for Windows](https://www.python.org/downloads/windows/) (3.14 x64 with Tkinter recommended). From the extracted source folder, run `py -3.14 app.py` or double-click `START_GALACTIC_INTELLIGENCE.bat`. No additional pip packages are required for core analysis. Source launch is an alternative to the portable package; use the corresponding source tag when reproducing a specific release.
@@ -61,7 +65,7 @@ Galactic Intelligence is a free, independently maintained, open-source hobby pro
 
 ## Development & support
 
-Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: `python -m unittest -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. Build from a clean Git checkout (GitHub Desktop bundled Git is supported). The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest with the source commit/tree and runtime probes, then verifies the ZIP. Source identity is build provenance, not reproducibility or signature proof. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+Source launch: Python 3.11+ with Tkinter and SQLite; `START_GALACTIC_INTELLIGENCE.bat` or `python app.py`. Tests: install the project locally with `python -m pip install -e .`, then run `python -m unittest discover -s tests -t . -q`. Windows candidate build: standard CPython 3.14.10+ (3.14 x64) and pinned PyInstaller in a fresh build environment via `BUILD_WINDOWS.bat`. Build dependency installation requires internet. Build from a clean Git checkout (GitHub Desktop bundled Git is supported). The script creates an unsigned portable folder, ZIP, SHA-256 and per-file manifest with the source commit/tree and runtime probes, then verifies the ZIP. Source identity is build provenance, not reproducibility or signature proof. See [developer setup](docs/SETUP.md), [changelog](docs/CHANGELOG.md), [release gates](docs/RELEASE_GATES.md), [RC3 acceptance](docs/RC3_ACCEPTANCE.md) and [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 Please report reproducible issues using the bug-report template and a privacy-safe support summary. Do not post saves, exports, references, credentials or private history. Independent clean-PC and other-campaign testing remain outstanding. The portable build is unsigned; package hashes verify integrity, not security or reproducibility. See the [preview release record](docs/COMMUNITY_PREVIEW.md) for evidence and residual third-party rights questions.
 

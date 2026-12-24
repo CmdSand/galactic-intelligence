@@ -32,7 +32,7 @@ IDs preserve the previously proposed GI-001–009; new IDs appended. All targets
 | GI-007 | Immersion | Evidence-linked galactic news and historical events | Low | Future | Idea, not direct request |
 | GI-008 | AI | Optional integrated strategic adviser with privacy/cost controls | Low | 2.0 provisional | Existing roadmap |
 | GI-009 | Usability | Plain-English terminology and interface review | High | 1.1 | Requested |
-| GI-010 | Engineering | Conventional Python source/test layout and project metadata | Medium-high | Before substantial expansion | Requested |
+| GI-010 | Engineering | Conventional Python source/test layout and project metadata | Medium-high | Before substantial expansion | Refactor proposed; Windows validation pending |
 | GI-011 | Platforms | Linux source launch, save discovery and desktop testing | Medium-high | Investigation | Requested |
 | GI-012 | Platforms | macOS feasibility, paths, Tk and packaging | Medium | After GI-011 assessment | Requested |
 | GI-013 | Access | Evaluate browser-based production planning / local browser UI | Low | Investigation | Indirect preference |
