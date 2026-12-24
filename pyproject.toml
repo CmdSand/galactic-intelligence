@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "galactic-intelligence"
+version = "1.0.0rc7"
+description = "Local, read-only X4 Foundations save intelligence"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "GPL-3.0-only"}
+dependencies = []
+
+[project.scripts]
+galactic-intelligence = "galactic_intelligence.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+galactic_intelligence = ["assets/*.png"]

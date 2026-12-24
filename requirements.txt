@@ -1,0 +1,2 @@
+# Core application uses the Python standard library (including Tkinter and SQLite).
+# For editable development installation: python -m pip install -e .

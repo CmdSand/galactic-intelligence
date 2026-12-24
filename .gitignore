@@ -21,3 +21,5 @@ private/
 
 release-output/
 *.sha256
+
+*.egg-info/
